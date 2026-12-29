@@ -70,7 +70,7 @@ These were small tests, so treat them as hints:
 | 1139 | 37.97 s | [`races/1139.json`](races/1139.json) |
 | 1118 | 37.27 s | [`races/1118.json`](races/1118.json) |
 
-All five were also run live on foddy.net. The game makes 30 updates a second, so time is updates divided by 30. Under 37 seconds takes 1109 updates or fewer.
+Each of these was also run live on foddy.net. The game makes 30 updates a second, so time is updates divided by 30. Under 37 seconds takes 1109 updates or fewer.
 
 ## Try to beat it
 
@@ -99,3 +99,7 @@ A race counts if the checker reports a finish: 100 m, landed, not fallen. The ga
 
 - **[Wesley Liao](https://github.com/Wesleyliao/QWOP-RL)** trained the agents this is built on, and [wrote about how](https://towardsdatascience.com/achieving-human-level-performance-in-qwop-using-reinforcement-learning-and-imitation-learning-81b0a9bbac96). They're included with his permission. See [CREDITS.md](CREDITS.md) for which files are his.
 - **Bennett Foddy** made [QWOP](https://foddy.net). The game isn't included here. Setup downloads the copy in Wesley's repo.
+
+## License
+
+The code and race files are under the [MIT License](LICENSE). It covers everything here **except the `brains/` folder**: those are Wesley Liao's agents and two retrained from them, included with his permission. Please check with Wesley before reusing them. QWOP belongs to Bennett Foddy.

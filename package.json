@@ -2,6 +2,7 @@
   "name": "qwop-search",
   "version": "0.1.0",
   "private": true,
+  "license": "SEE LICENSE IN README.md",
   "description": "A search that plans QWOP's 100 m, built on Wesley Liao's trained agents",
   "type": "module",
   "engines": { "node": ">=20" },
