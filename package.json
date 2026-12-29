@@ -1,0 +1,15 @@
+{
+  "name": "qwop-search",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A search that plans QWOP's 100 m, built on Wesley Liao's trained agents",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "node src/setup.mjs && playwright-core install chromium",
+    "start": "node src/run.mjs",
+    "check": "node src/check.mjs",
+    "polish": "node src/polish.mjs"
+  },
+  "dependencies": { "playwright-core": "1.63.0" }
+}

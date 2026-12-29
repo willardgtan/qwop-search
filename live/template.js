@@ -1,0 +1,76 @@
+// Replays a planned race on the real QWOP page, in real time.
+// Open https://foddy.net/legacy/Athletics.html, open the browser console, paste this whole file and press Enter.
+// It reloads the game in a frame, starts a race, and sends ordinary key events in step with the game's updates.
+// Keep the tab visible: browsers slow hidden tabs down.
+(async () => {
+  const RUNS = __RUNS__; // [keys, number of updates]; 1 = Q, 2 = W, 4 = O, 8 = P
+  const plan = RUNS.flatMap(([k, n]) => new Array(n).fill(k));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  const page = location.pathname;
+  document.body.innerHTML = '<h2 id="clock" style="font-family:sans-serif">Loading...</h2><iframe id="game" style="border:0;width:1100px;height:640px"></iframe>';
+  const frame = document.getElementById('game'), clock = document.getElementById('clock');
+  frame.src = page;
+  await new Promise((r) => (frame.onload = r));
+  const w = frame.contentWindow;
+
+  // The game keeps its main object private, so catch it as it sets up the runner's right ankle.
+  w.Object.defineProperty(w.Object.prototype, 'rightAnkle', {
+    configurable: true,
+    get: () => undefined,
+    set(v) {
+      w.__game = this;
+      delete w.Object.prototype.rightAnkle;
+      this.rightAnkle = v;
+    },
+  });
+  while (!w.__game) await wait(100);
+  await wait(1000);
+  const game = w.__game, canvas = w.document.querySelector('canvas'), box = canvas.getBoundingClientRect();
+  for (const type of ['mousemove', 'mousedown', 'mouseup', 'click'])
+    canvas.dispatchEvent(new w.MouseEvent(type, { bubbles: true, cancelable: true, clientX: box.x + 320, clientY: box.y + 285, view: w }));
+  await wait(300);
+
+  const key = (letter, type) => {
+    const e = new w.KeyboardEvent(type, { key: letter, bubbles: true, cancelable: true });
+    Object.defineProperty(e, 'keyCode', { get: () => letter.toUpperCase().charCodeAt(0) });
+    w.document.dispatchEvent(e);
+  };
+  let held = 0, at = -1, started = 0;
+  const hold = (k) => {
+    'qwop'.split('').forEach((letter, i) => {
+      if ((k ^ held) & (1 << i)) key(letter, k & (1 << i) ? 'keydown' : 'keyup');
+    });
+    held = k;
+  };
+
+  // Send each key change just before the game update it belongs to. The update itself is not changed.
+  const update = game.update;
+  game.update = function (dt) {
+    if (at >= 0 && !game.gameEnded) hold(at < plan.length ? plan[at++] : 0);
+    return update.call(this, dt);
+  };
+
+  // A few races work from only one of the game's two start states, so try again from the other one.
+  for (let t = 0; t < 2; t++) {
+    key('r', 'keydown');
+    key('r', 'keyup');
+    if (t) {
+      await wait(500);
+      key('r', 'keydown');
+      key('r', 'keyup');
+    }
+    started = performance.now();
+    at = 0;
+    while (!game.gameEnded) {
+      clock.textContent = ((performance.now() - started) / 1000).toFixed(1) + ' s';
+      await wait(50);
+    }
+    at = -1;
+    hold(0);
+    const real = ((performance.now() - started) / 1000).toFixed(2), won = game.jumpLanded && !game.fallen;
+    clock.textContent = `${won ? 'Finished' : 'Fell'}: game clock ${game.scoreTime.toFixed(2)} s, stopwatch ${real} s`;
+    if (won) break;
+    await wait(2000);
+  }
+})();

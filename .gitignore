@@ -1,0 +1,8 @@
+node_modules/
+QWOP-RL/
+game/
+results/
+tmp/
+progress.txt
+*.log
+__pycache__/
