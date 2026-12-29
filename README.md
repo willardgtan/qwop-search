@@ -5,6 +5,12 @@
 By Chuck Tanner, with code written by Claude (Anthropic's AI).
 
 | | Time |
+
+
+https://github.com/user-attachments/assets/f5d19549-0ce7-4fc2-9064-779ad9e48f61
+
+
+
 |---|---|
 | This project | **37.27 s** |
 | Wesley Liao's agent, the starting point | 47.34 s |
