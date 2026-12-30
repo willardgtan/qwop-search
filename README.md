@@ -1,18 +1,15 @@
 # qwop-search
 
-**QWOP's 100 metres in 37.27 seconds**, on Bennett Foddy's original game, by a search built on [Wesley Liao's trained agents](https://github.com/Wesleyliao/QWOP-RL).
+**QWOP's 100 metres in 37.10 seconds**, on Bennett Foddy's original game, by a search built on [Wesley Liao's trained agents](https://github.com/Wesleyliao/QWOP-RL).
 
 By Chuck Tanner, with code written by Claude (Anthropic's AI).
 
-| | Time |
-
-
 https://github.com/user-attachments/assets/f5d19549-0ce7-4fc2-9064-779ad9e48f61
 
-
-
+| | Time |
 |---|---|
-| This project | **37.27 s** |
+| This project, replayed in a local copy of the game | **37.10 s** |
+| This project, run live on foddy.net | **37.27 s** |
 | Wesley Liao's agent, the starting point | 47.34 s |
 
 ## What this is, and what it isn't
@@ -20,6 +17,7 @@ https://github.com/user-attachments/assets/f5d19549-0ce7-4fc2-9064-779ad9e48f61
 - A **search plans every key press ahead of time**. A script then replays the plan in the real game, in step with the game's updates.
 - It is **not an AI reacting live**, and not a person playing. Wesley's agent does react live, so the two times aren't the same kind of result.
 - The physics, track, clock and starting position are the game's own, unchanged.
+- For a neural network that does react live, with no plan, see [qwop-brain](https://github.com/willardgtan/qwop-brain).
 - It isn't an official record and hasn't been submitted anywhere. It's the fastest documented run I could find on the original game. If you know of a faster one, please open an issue.
 
 ## Check it yourself
@@ -29,16 +27,16 @@ You need [Node](https://nodejs.org) 20 or newer, and git.
 ```bash
 npm install
 npm run setup                        # gets the game page from Wesley's repo, and a browser to run it in
-npm run check -- races/1118.json
+npm run check -- races/1113.json
 ```
 
 The checker replays the race four times through the game's own update function and prints what the game reports:
 
 ```
-races/1118.json: 1117 key states
-  replay 1: FINISHED, 100 m, game clock 37.267 s, 1118 updates
+races/1113.json: 1112 key states
+  replay 1: FINISHED, 100 m, game clock 37.1 s, 1113 updates
   ...
-  RESULT: 37.27 s, finished 4 of 4 replays
+  RESULT: 37.10 s, finished 4 of 4 replays
 ```
 
 To watch it on the real site, open <https://foddy.net/legacy/Athletics.html>, paste [`live/replay-1118.js`](live/replay-1118.js) into the browser console and keep the tab visible. (As always, read a script before you paste it into a console.)
@@ -75,14 +73,15 @@ These were small tests, so treat them as hints:
 | 1154 | 38.47 s | [`races/1154.json`](races/1154.json) |
 | 1139 | 37.97 s | [`races/1139.json`](races/1139.json) |
 | 1118 | 37.27 s | [`races/1118.json`](races/1118.json) |
+| 1113 | 37.10 s | [`races/1113.json`](races/1113.json) |
 
-Each of these was also run live on foddy.net. The game makes 30 updates a second, so time is updates divided by 30. Under 37 seconds takes 1109 updates or fewer.
+All except the 37.10 s race were also run live on foddy.net. The game makes 30 updates a second, so time is updates divided by 30. Under 37 seconds takes 1109 updates or fewer.
 
 ## Try to beat it
 
 ```bash
 npm start -- 8                                # run 8 searches at once; Ctrl+C to stop
-npm run polish -- races/1118.json 120         # spend 2 minutes trimming the finish
+npm run polish -- races/1113.json 120         # spend 2 minutes trimming the finish
 node live/make.mjs races/1118.json            # make a live replay script from any race
 ```
 
